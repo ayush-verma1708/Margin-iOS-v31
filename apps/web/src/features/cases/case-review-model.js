@@ -1,4 +1,4 @@
-import {uid} from './model.js';
+import {uid} from '../../shared/model.js';
 export const sections=[
 ['documents','Document Register',['Document name','Date','Document type','Page range','Reading status','First pass','Completeness pass','Important observations','Unresolved questions']],
 ['orders','Judicial Order Extraction',['Date / court','Parties arguments','Applications and objections','Admissions / concessions','Findings / reasons','Operative directions','Issues left undecided','Subsequent compliance','Paragraph references']],

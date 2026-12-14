@@ -1,5 +1,5 @@
 import {samples,pathData} from './ink-input.js';
-import {worldPoint} from './model.js';
+import {worldPoint} from '../../shared/model.js';
 
 export function bounds(strokes){
  let x=Infinity,y=Infinity,r=-Infinity,b=-Infinity;

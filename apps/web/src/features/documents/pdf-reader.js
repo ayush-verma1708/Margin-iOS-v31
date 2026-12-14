@@ -1,7 +1,7 @@
 import {RenderQueue} from './render-queue.js';
 import { pdfjs } from './pdf-engine.js';
 import { wordBounds, textRects } from './text-selection.js';
-import { normalizeRect } from './model.js';
+import { normalizeRect } from '../../shared/model.js';
 
 /** Continuous PDF surface. Page shells remain in flow; only nearby pages own canvases. */
 export class ContinuousReader {

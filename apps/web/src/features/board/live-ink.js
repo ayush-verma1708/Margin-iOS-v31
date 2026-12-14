@@ -1,4 +1,4 @@
-import {trace} from './pen-trace.js';
+import {trace} from '../../shared/pen-trace.js';
 const canvasPool=[]; // At most two reusable surfaces across the entire app.
 /** A per-stroke raster overlay. No complete-path rebuild during pointer events. */
 export class LiveInk {

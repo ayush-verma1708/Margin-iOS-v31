@@ -1,7 +1,7 @@
-import {remapReview,emptyReview,addEntry} from '../dist/case-review-model.js';
+import {remapReview,emptyReview,addEntry} from '../apps/web/src/features/cases/case-review-model.js';
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import {indexedDB,IDBObjectStore} from 'fake-indexeddb';
-import {readBackup} from '../dist/backup-reader.js';import {backupBlob} from '../dist/pdf-files.js';import {migrateCases,activeCase,allDocuments,caseMetadata} from '../dist/cases.js';import {uid} from '../dist/model.js';import {withoutDocument,withoutCase} from '../dist/case-delete.js';
-const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+import {readBackup} from '../apps/web/src/features/documents/backup-reader.js';import {backupBlob} from '../apps/web/src/features/documents/pdf-files.js';import {migrateCases,activeCase,allDocuments,caseMetadata} from '../apps/web/src/features/cases/cases.js';import {uid} from '../apps/web/src/shared/model.js';import {withoutDocument,withoutCase} from '../apps/web/src/features/cases/case-delete.js';
+const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
 const request=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 const done=tx=>new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error||Error('Aborted'))});
 async function setup(){

@@ -1,4 +1,4 @@
-import {uid,worldPoint} from './model.js';
+import {uid,worldPoint} from '../../shared/model.js';
 
 // A native text field is present before the Pencil touches down: iPad Scribble
 // receives the first stroke directly, with no canvas capture or delayed handoff.

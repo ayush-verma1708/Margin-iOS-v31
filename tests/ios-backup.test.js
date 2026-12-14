@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {exportOnIOS} from '../dist/ios-backup.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {exportOnIOS} from '../apps/web/src/shared/ios-backup.js';
 test('ordinary browser uses the existing download path',async()=>assert.equal(await exportOnIOS(new Blob(['{}']),'backup.json'),false));
 test('iOS backup chunks round-trip exactly; share and cleanup use the same file',async()=>{
  const bytes=Buffer.alloc(430001,194),parts=[];let path,shared=false,cleaned=false;

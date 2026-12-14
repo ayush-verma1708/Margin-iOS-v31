@@ -2,9 +2,9 @@ import {ContinuousReader} from './pdf-reader.js?v=large-pdfs-17';
 import {PdfAnnotations} from './pdf-annotations.js?v=large-pdfs-17';
 import {loadFile} from './pdf-files.js';
 import {pdfjs} from './pdf-engine.js';
-import {installPdfScrollbar} from './panel-controls.js';
-import {installStylusTouchGuard} from './stylus-touch-guard.js';
-import {penSizes} from './notebook.js';
+import {installPdfScrollbar} from '../../shared/panel-controls.js';
+import {installStylusTouchGuard} from '../../shared/stylus-touch-guard.js';
+import {penSizes} from '../cases/notebook.js';
 export function installDualReader(api){
  const root=document.querySelector('#reader'),primary=document.createElement('section'),host=document.createElement('div'),bar=document.createElement('div');primary.id='primaryPdfPane';primary.className='dualPdfPane';host.id='dualPdfHost';
  const shared=[document.querySelector('#selectionBar'),document.querySelector('#readerFoot')];

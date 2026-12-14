@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {readBackup} from '../dist/backup-reader.js';import {backupBlob} from '../dist/pdf-files.js';import {migrateCases,newCase} from '../dist/cases.js';
+import {readBackup} from '../apps/web/src/features/documents/backup-reader.js';import {backupBlob} from '../apps/web/src/features/documents/pdf-files.js';import {migrateCases,newCase} from '../apps/web/src/features/cases/cases.js';
 test('website backup round-trips binary PDFs, Unicode notes and links without reading whole file',async()=>{
  const lib=migrateCases(),c=lib.cases[0],bytes=Buffer.alloc(1048577,65);bytes.write('%PDF-1.7\n');
  c.docs=[{id:'a',data:new Blob([bytes])},{id:'b',data:btoa('%PDF-1.4\nshort')}];c.active='a';

@@ -1,8 +1,8 @@
 import {ScrollGlide} from './scroll-glide.js';
-import {tracePointer} from './pen-trace.js';
-import {LiveInk} from './live-ink.js';
-import {uid} from './model.js';
-import {StrokeSession,samples,pathData,hitsStroke} from './ink-input.js';
+import {tracePointer} from '../../shared/pen-trace.js';
+import {LiveInk} from '../board/live-ink.js';
+import {uid} from '../../shared/model.js';
+import {StrokeSession,samples,pathData,hitsStroke} from '../board/ink-input.js';
 const NS='http://www.w3.org/2000/svg';
 /** Stable capture target and normalized page coordinates for document ink. */
 export class PdfAnnotations {

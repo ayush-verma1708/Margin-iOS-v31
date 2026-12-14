@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {hitsStroke} from '../dist/ink-input.js';
-const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+import {hitsStroke} from '../apps/web/src/features/board/ink-input.js';
+const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
 test('pending ink link accepts near misses and consumes movement without drawing',()=>{
  const board={},links=[],stroke={id:'ink1',width:2,points:[{x:0,y:0},{x:100,y:0}]};
  const ctx={boardGlide:{stop(){},start(){}},flushBoardTransform(){},scheduleBoardTransform(){},strokeIndex:{around:()=>[stroke]},$:()=>board,tracePointer(){},pending:{id:'pdf1'},linkPointers:new Set(),worldPoint:p=>p,local:e=>({x:e.clientX,y:e.clientY}),state:{strokes:[stroke],viewport:{z:2}},hitsStroke,uid:()=> 'anchor1',connect:a=>links.push(a),toast(){},tool:'pen',boardStroke:{active:null},erasePointer:null};

@@ -1,7 +1,7 @@
 {
   "appId": "in.lakshitgaur.margin",
   "appName": "Margin",
-  "webDir": "www",
+  "webDir": "apps/web/src",
   "server": {
     "hostname": "localhost",
     "iosScheme": "capacitor"

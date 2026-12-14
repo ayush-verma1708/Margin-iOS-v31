@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {boardTextNote,updateBoardText} from '../dist/board-text.js';
-import {fresh,remapRange} from '../dist/model.js';
+import {boardTextNote,updateBoardText} from '../apps/web/src/features/board/board-text.js';
+import {fresh,remapRange} from '../apps/web/src/shared/model.js';
 
 test('inline writing reuses a note identity and preserves text links and ink',()=>{
  const state=fresh();state.cards.push({id:'note',type:'note',text:'appeal',x:5,y:8});
@@ -25,7 +25,7 @@ test('case notes stay separate and stale input cannot write into an undone card'
  assert.equal(ca.text,'Case A');
 });
 test('text mode never captures Pencil input or recovers it as an ink stroke',()=>{
- const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
  const board={setPointerCapture(){throw Error('Text input captured')}};
  const ctx={boardGlide:{stop(){},start(){}},flushBoardTransform(){},scheduleBoardTransform(){},strokeIndex:{around:()=>[]},$:()=>board,tracePointer(){},lasso:{active:false},pending:null,linkPointers:new Set(),tool:'text',boardStroke:{active:null},erasePointer:null};
  vm.runInNewContext(source.slice(source.indexOf("$('#board').onpointerdown=e=>{"),source.indexOf('function end(e)')),ctx);
@@ -34,7 +34,7 @@ test('text mode never captures Pencil input or recovers it as an ink stroke',()=
 });
 
 test('switching away from Text synchronously makes notes read-only and blurs Scribble',()=>{
- const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
  const field={readOnly:false,blur(){this.blurred=true}};
  const ctx={boardGlide:{stop(){},start(){}},flushBoardTransform(){},scheduleBoardTransform(){},strokeIndex:{around:()=>[]},tool:'pen',$:()=>({classList:{toggle(){}}}),$$:()=>[field],document:{activeElement:field}};
  vm.runInNewContext(source.slice(source.indexOf('function syncBoardTextMode('),source.indexOf('function chooseBoardTool(')),ctx);
@@ -50,7 +50,7 @@ test('re-entering Text at another zoom preserves note dimensions and text wrappi
 });
 
 test('two fingers over a text field zoom the board around their midpoint and cancel cleanly',()=>{
- const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
  const captured=new Set(),board={setPointerCapture:id=>captured.add(id),hasPointerCapture:id=>captured.has(id),releasePointerCapture:id=>captured.delete(id)};
  const ctx={boardGlide:{stop(){},start(){}},flushBoardTransform(){},scheduleBoardTransform(){},strokeIndex:{around:()=>[]},$:()=>board,document:{activeElement:null},tracePointer(){},lasso:{active:false},pending:null,linkPointers:new Set(),tool:'text',boardStroke:{active:null,owns:()=>false},erasePointer:null,pointers:new Map(),gesture:null,pan:null,state:{viewport:{x:0,y:0,z:1}},local:e=>({x:e.clientX,y:e.clientY}),worldPoint:(p,v)=>({x:(p.x-v.x)/v.z,y:(p.y-v.y)/v.z}),transform(){},save(){}};
  vm.runInNewContext(source.slice(source.indexOf("$('#board').onpointerdown=e=>{"),source.indexOf("window.addEventListener('pointerup',end,true)")),ctx);

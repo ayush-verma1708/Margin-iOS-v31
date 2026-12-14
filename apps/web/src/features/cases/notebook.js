@@ -1,4 +1,4 @@
-import {uid} from './model.js';
+import {uid} from '../../shared/model.js';
 export function ensureNotebook(c){
  if(!c.notebook){const original={id:uid(),name:c.cards.length||c.strokes.length?'Original Notes':'Case Notes',viewport:{...c.viewport}};c.notebook={version:1,original:original.id,active:original.id,sections:[original]}}
  return c.notebook;

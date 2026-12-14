@@ -1,6 +1,6 @@
 import {validateNotebook} from './notebook.js';
 import {validateReview,sections} from './case-review-model.js';
-import {fresh,validate} from './model.js?v=large-pdfs-17';
+import {fresh,validate} from '../../shared/model.js?v=large-pdfs-17';
 export function newCase(name){const item=fresh();item.name=name.trim()||'Untitled case';return item;}
 export function migrateCases(value){
  if(value?.format==='margin-cases')return validateCases(value);

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {installRangeDrag} from '../dist/range-drag.js';
-import {visibleStroke,BoardVisibility} from '../dist/board-visibility.js';
-import {LiveInk} from '../dist/live-ink.js';
+import {installRangeDrag} from '../apps/web/src/shared/range-drag.js';
+import {visibleStroke,BoardVisibility} from '../apps/web/src/features/board/board-visibility.js';
+import {LiveInk} from '../apps/web/src/features/board/live-ink.js';
 test('range captures finger and Pencil drags, clamps, ignores palms, releases and immediately restarts',()=>{
  for(const pointerType of ['touch','pen']){
   const handlers={},captures=new Set(),events=[],input={style:{},min:'5',max:'60',step:'1',value:'16',addEventListener:(t,f)=>handlers[t]=f,getBoundingClientRect:()=>({left:0,width:116}),setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>captures.delete(id),dispatchEvent:e=>events.push(e.type)};
