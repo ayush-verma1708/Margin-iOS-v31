@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {PdfAnnotations} from '../dist/pdf-annotations.js';
+class Node {constructor(){this.attrs={};this.dataset={};this.children=[];this.style={};this.classList={contains:()=>false,add(){},toggle(){}}}setAttribute(k,v){this.attrs[k]=v}append(p){this.children.push(p)}replaceChildren(){this.children=[]}}
+function setup(){globalThis.window={addEventListener(){}};globalThis.requestAnimationFrame=fn=>setTimeout(fn,0);globalThis.cancelAnimationFrame=clearTimeout;globalThis.document={createElement:()=>{const n=new Node();n.remove=()=>{};n.getContext=()=>({setTransform(){},clearRect(){},scale(){},beginPath(){},arc(){},fill(){},moveTo(){},lineTo(){},stroke(){}});return n},createElementNS:()=>new Node()};globalThis.getSelection=()=>null;const ink=new Node(),pins=new Node(),paper=new Node();paper.dataset.page='1';paper.offsetWidth=600;paper.offsetHeight=800;paper.getBoundingClientRect=()=>({left:0,top:0,width:600,height:800});paper.querySelector=s=>s==='.pdfInk'?ink:pins;const area=new Node();area.addEventListener=()=>{};area.setPointerCapture=()=>{};area.hasPointerCapture=()=>false;const saved=[];const reader={area,docId:'doc',pages:new Map()};const a=new PdfAnnotations(reader,{getAnnotations:()=>saved,getMarks:()=>[],settings:()=>({color:'#2856a8',width:3,opacity:.16}),commit:x=>saved.push(x)});a.setTool('pen');const ev=(id,x,y,button=0)=>({pointerId:id,pointerType:'pen',button,clientX:x,clientY:y,target:{closest:s=>s==='button'?null:paper},preventDefault(){},stopImmediatePropagation(){}});return {a,ink,paper,saved,ev};}
+test('actual PDF input recovers missing up and accepts next Pencil contact',()=>{const {a,saved,ev}=setup();a.down(ev(1,10,20));a.move(ev(1,30,40));a.down(ev(2,50,60,-1));assert.equal(saved.length,1);a.move(ev(2,80,90));a.up({...ev(2,80,90),type:'pointerup'});assert.equal(saved.length,2);assert.equal(a.session.active,null)});
+test('PDF pen stays opaque independently of highlight opacity and reload matches live ink',async()=>{const {a,ink,paper,ev}=setup();a.down(ev(1,60,80));a.move(ev(1,120,160));a.up({...ev(1,120,160),type:'pointerup'});await new Promise(r=>setTimeout(r,10));const path=ink.children[0];assert.equal(path.attrs['stroke-width'],3);assert.equal(path.attrs.opacity,1);assert.equal(ink.attrs.viewBox,'0 0 600 800');assert.match(path.attrs.d,/L120,160/);a.draw(paper);assert.match(ink.children[0].attrs.d,/L120,160/);paper.offsetWidth=300;paper.offsetHeight=400;a.draw(paper);assert.match(ink.children[0].attrs.d,/L60,80/);});
+test('palm does not replace active PDF pen and marker remains translucent',()=>{const {a,saved,ev}=setup();a.setTool('marker');a.down(ev(7,10,10));a.down({...ev(8,20,20),pointerType:'touch'});assert.equal(a.session.owns(7),true);a.up({...ev(7,30,30),type:'pointerup'});assert.equal(saved[0].opacity,.16);assert.equal(saved[0].width*600,15)});
+test('contact movement recovers a missed Pencil down',()=>{const {a,saved,ev}=setup();a.move({...ev(12,30,40),buttons:1});assert.equal(a.session.owns(12),true);a.up({...ev(12,60,70),type:'pointerup'});assert.equal(saved.length,1);});
+test('capture loss commits once and immediately permits the next stroke',()=>{const {a,saved,ev}=setup();a.down(ev(1,10,10));a.up({...ev(1,20,20),type:'lostpointercapture'});assert.equal(a.session.active,null);a.down(ev(2,30,30));assert.equal(a.session.owns(2),true);a.up({...ev(1,20,20),type:'pointercancel'});assert.equal(a.session.owns(2),true);a.up({...ev(2,40,40),type:'pointerup'});assert.equal(saved.length,2)});
+test('new pen clears stale finger and pinch state without waiting',()=>{const {a,ev}=setup();a.touches.set(88,{x:0,y:0});a.pinch={distance:100};a.down(ev(4,10,10));assert.equal(a.touches.size,0);assert.equal(a.pinch,null);assert.equal(a.session.owns(4),true);a.up({...ev(4,20,20),type:'pointerup'});a.down(ev(4,30,30));assert.equal(a.session.owns(4),true);a.up({...ev(4,40,40),type:'pointerup'});});
+test('pick a point on an image-only page without any text lookup or ink',()=>{const {a,ev,saved}=setup();let point;a.onSpot=p=>point=p;a.setTool('spot');a.down(ev(9,150,400));assert.deepEqual(point,{doc:'doc',page:1,x:.25,y:.5});assert.equal(saved.length,0);assert.equal(a.session.active,null)});
+test('finger scrolling and cancelled touches do not create scan anchors',()=>{const {a,ev}=setup();let n=0;a.onSpot=()=>n++;a.setTool('spot');for(const [type,x] of [['pointerup',200],['pointercancel',50],['pointerup',50]]){a.down({...ev(8,50,80),pointerType:'touch'});a.up({...ev(8,x,80),pointerType:'touch',type})}assert.equal(n,1)});
+test('a finger that pans out and back cannot become a comment tap',()=>{
+ const {a,ev}=setup();let comments=0;a.editComment=()=>comments++;a.setTool('comment');a.area.scrollTop=0;a.area.scrollLeft=0;
+ const touch=(x,type)=>({...ev(1,x,20),pointerType:'touch',type});
+ a.down(touch(20,'pointerdown'));a.move(touch(100,'pointermove'));a.move(touch(20,'pointermove'));a.up(touch(20,'pointerup'));assert.equal(comments,0);assert.equal(a.touches.size,0);
+});
+test('pinch cancellation clears preview and releases capture without zooming or triggering a tap',()=>{
+ const {a,ev}=setup();const captures=new Set();a.area.setPointerCapture=id=>captures.add(id);a.area.hasPointerCapture=id=>captures.has(id);a.area.releasePointerCapture=id=>captures.delete(id);a.area.getBoundingClientRect=()=>({left:0,top:0});a.area.scrollLeft=0;a.area.scrollTop=0;a.reader.stack={style:{}};
+ let zooms=0;a.reader.setZoom=()=>zooms++;const t=(id,x,type)=>({...ev(id,x,0),pointerType:'touch',type});
+ a.down(t(1,0,'pointerdown'));a.down(t(2,100,'pointerdown'));a.move(t(2,200,'pointermove'));assert.ok(a.reader.stack.style.transform);
+ a.up(t(2,200,'pointercancel'));assert.equal(a.touches.size,1);assert.equal(a.pinch,null);assert.equal(zooms,0);assert.equal(a.reader.stack.style.transform,'');assert.equal(captures.has(2),false);
+ a.up(t(1,0,'lostpointercapture'));assert.equal(a.touches.size,0);assert.equal(captures.size,0);
+});
+test('only a recent single-finger drag starts glide; new Pencil contact stops it immediately',()=>{
+ const {a,ev}=setup();let launches=0,stops=0;a.glide={start(vx,vy){assert.ok(Math.abs(vy)>0);launches++},stop(){stops++}};
+ a.area.scrollLeft=0;a.area.scrollTop=200;
+ const t=(y,time,type)=>({...ev(8,50,y),pointerType:'touch',timeStamp:time,type});
+ a.down(t(100,0,'pointerdown'));a.move(t(70,20,'pointermove'));a.up(t(70,30,'pointerup'));assert.equal(launches,1);
+ a.down(ev(9,30,30));assert.equal(stops,2);assert.equal(a.session.owns(9),true);a.up({...ev(9,40,40),type:'pointerup'});
+ a.down(t(100,100,'pointerdown'));a.move(t(70,120,'pointermove'));a.up(t(70,130,'pointercancel'));assert.equal(launches,1);
+ a.down(t(100,200,'pointerdown'));a.move(t(70,220,'pointermove'));a.up(t(70,400,'pointerup'));assert.equal(launches,1);
+});

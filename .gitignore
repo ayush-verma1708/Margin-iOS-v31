@@ -1,0 +1,11 @@
+node_modules/
+www/
+.DS_Store
+.env
+.env.*
+*.p12
+*.mobileprovision
+DerivedData/
+xcuserdata/
+backups/
+*.pdf

@@ -1,0 +1,13 @@
+{
+  "appId": "in.lakshitgaur.margin",
+  "appName": "Margin",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#15191e"
+  }
+}

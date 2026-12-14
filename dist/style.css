@@ -1,0 +1,214 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#e3e8ef;background:#15191e;font-size:13px;--bg:#15191e;--panel:#1c2128;--line:#303741;--muted:#8c97a8;--accent:#9abfff}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:transparent;border:1px solid transparent;border-radius:7px;padding:9px 12px;min-height:38px}button:hover{background:#ffffff0e;border-color:var(--line)}button.active{background:#303c4d;color:#b7d2ff}input,select{background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}header{height:70px;display:flex;align-items:center;padding:0 22px;gap:14px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;color:#b6d0ff;font-size:27px;letter-spacing:-1px}.brand b{color:#f2f3f6;font-weight:550}.brand small{font-size:9px;color:var(--muted);letter-spacing:2px;margin:4px 22px 0 12px}#project{background:transparent;border:0;max-width:220px}#saved{margin-left:auto;color:#94b7a3;font-size:11px}main{display:flex;height:calc(100dvh - 70px)}aside{width:225px;flex-shrink:0;padding:24px 14px;position:relative;border-right:1px solid var(--line);background:#191e24;display:flex;flex-direction:column}.section{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin:0 8px 15px;display:flex;justify-content:space-between}.primary{background:#abc9f6;color:#172335;font-weight:600;border-radius:7px}.primary:hover{background:#bed8ff}#documents{margin:18px -4px 30px;max-height:40%;overflow:auto}.doc{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:13px}.doc.active{border-left:2px solid #9bbfff}.doc small{display:block;color:var(--muted);margin:5px 0 0 25px}#search{display:flex}#query{width:100%;font-size:11px}#results{overflow:auto;max-height:28%;padding-top:10px}#results button{text-align:left;width:100%;font-size:11px}.asideFoot{margin-top:auto;line-height:2;color:#a0aab8;font-size:11px}.asideFoot small{color:#687586}.asideFoot button{display:block;padding-left:0}.dot{display:inline-block;width:6px;height:6px;background:#92b6a3;border-radius:50%;margin-right:5px}.workspace{min-width:0;flex:1;display:flex;flex-direction:column}nav{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line)}.tabs{display:flex;gap:5px}.tabs button{font-size:12px}#linkCount{background:#303b49;padding:2px 6px;border-radius:5px;margin-left:5px}#panes{display:flex;flex:1;min-height:0}#reader{width:54%;display:flex;flex-direction:column;min-width:220px}#notes{flex:1;min-width:240px;display:flex;flex-direction:column}#divider{width:5px;background:var(--line);cursor:col-resize;touch-action:none}.paneHead{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font-size:12px;gap:8px}.paneHead>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.paneHead small{font-size:8px;letter-spacing:1px;color:#7a8798;display:block;margin-top:4px}.paneHead>div{display:flex;align-items:center;gap:3px}#pageNumber{width:44px;padding:6px;text-align:center}#total{color:var(--muted);white-space:nowrap}#pdfZoom{width:72px;font-size:11px}:is(#pdfArea,#pdfArea2){overflow:auto;flex:1;position:relative;padding:25px;background:#11151a}#page{position:relative;background:white;margin:auto;display:none}#pdfCanvas{display:block}#textLayer{z-index:2}#marks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}.textLayer{opacity:1}.textLayer ::selection{background:#6d9deb66}#empty{text-align:center;margin:auto;padding-top:16vh}.emptyIcon{font-size:42px;color:#7f9fc9;border:1px solid #344153;border-radius:15px;width:80px;height:80px;line-height:74px;margin:auto;background:linear-gradient(140deg,#263448,#191f29)}h1{font-family:Georgia,serif;font-size:37px;line-height:1.2;font-weight:400;letter-spacing:-1px}#empty p{color:var(--muted);line-height:1.8;font-size:13px;margin-bottom:28px}#empty small{display:block;color:#667183;font-size:10px;margin-top:20px}footer{font-size:10px;color:#7e8b9b;padding:11px 14px;border-top:1px solid var(--line);height:36px}.tools{display:flex;align-items:center;gap:3px;padding:7px 12px;border-bottom:1px solid var(--line)}.tools button{font-size:20px;padding:4px 10px}.tools select{width:76px;font-size:10px}.tools label{font-size:10px;white-space:nowrap;color:var(--muted)}#color{width:26px;height:28px;padding:0;border:0;background:none}#board{position:relative;flex:1;overflow:hidden;touch-action:none;background-color:#1b2027;background-image:radial-gradient(#38404b 1px,transparent 1px);background-size:22px 22px}#world{transform-origin:0 0;position:absolute;left:0;top:0}#ink{position:absolute;overflow:visible;width:1px;height:1px}#cards{position:absolute}.card{position:absolute;width:280px;border:1px solid #424b58;border-radius:10px;background:#252d37;box-shadow:0 9px 25px #0002;overflow:hidden;touch-action:none}.card.selected{outline:2px solid #99bfff}.cardTop{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #ffffff0a;font-size:10px;color:#99acc7;cursor:grab;letter-spacing:.5px}.cardTop button{min-height:26px;padding:2px 6px}.card textarea{display:block;width:100%;min-height:125px;background:none;color:#e2e7ef;border:0;padding:16px;resize:vertical;font:13px/1.7 system-ui;outline:none;touch-action:auto}.quote{font-family:Georgia,serif;line-height:1.65;font-size:15px;padding:16px;color:#e5e8ed;white-space:pre-wrap}.source{font-size:10px;color:#afcdfa;background:#1d2836;width:100%;text-align:left;border-radius:0}.card.excerpt{border-top:2px solid #adc8f3}.zoom{position:absolute;right:16px;bottom:16px;background:#252c36;border:1px solid #3b4655;border-radius:8px;display:flex;align-items:center;font-size:10px}.zoom button{padding:7px 10px}#boardHint{pointer-events:none;position:absolute;top:45%;width:100%;text-align:center;color:#8d9bad;font-family:Georgia,serif;font-size:22px;line-height:1.7}#boardHint small{font-family:system-ui;font-size:11px;color:#657184}#selectionBar{padding:8px;background:#26364b;display:flex;align-items:center;gap:3px}#selectionBar[hidden]{display:none}#selectionLabel{font-size:10px;margin-right:auto}#selectionBar button{font-size:11px;padding:5px 8px}dialog{background:#202730;color:#e3e9f1;border:1px solid #465267;border-radius:14px;width:min(580px,90vw);max-height:80vh;padding:26px;line-height:1.7}dialog::backdrop{background:#0009}#closeDialog{float:right}#dialogContent button{border:1px solid var(--line);display:block;margin:8px 0;width:100%;text-align:left}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#adcaf4;color:#172335;border-radius:9px;display:none;z-index:100}.light{--bg:#eef1f5;--panel:#fff;--line:#ccd3dd;--muted:#647080;color:#233045;background:#eef1f5}.light aside,.light #board{background-color:#e6ebf1}.light .brand b{color:#24344b}.light :is(#pdfArea,#pdfArea2){background:#d7dee7}.light .paneHead,.light nav,.light .tools{background:#f0f3f7}@media(max-width:1100px){aside{width:185px}.brand small{display:none}.tools{gap:0;padding:5px}.tools label{display:none}.paneHead{padding:0 8px}.paneHead button{padding:7px}#pdfZoom{width:62px}}@media(max-width:760px){header{height:58px;padding:0 12px;gap:3px}.brand{font-size:23px}#project{width:130px}#saved{display:none}header button{padding:7px;font-size:11px}aside{display:none}main{height:calc(100dvh - 58px)}nav{height:48px;padding:0 8px}.tabs button{padding:7px;font-size:11px}#panes{flex-direction:column}#reader{width:100%!important;height:50%;min-height:160px}#notes{min-height:180px}#divider{width:100%;height:5px}#empty{padding-top:10px}#empty h1{font-size:24px;margin:14px}#empty p,#empty small,.emptyIcon{display:none}:is(#pdfArea,#pdfArea2){padding:12px}.paneHead{height:42px}footer{height:28px;padding:7px}.tools{height:44px}.tools label{display:block}}
+/* Continuous reader and tablet selection */
+:is(#pdfArea,#pdfArea2){position:relative;overflow:auto;overflow-anchor:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:auto}
+:is(#pdfStack,#pdfStack2){min-width:100%;padding-bottom:24px}
+.pdfPage{position:relative;margin:0 auto 22px;contain:layout style;overflow:visible}
+.pageLabel{height:24px;color:#8290a3;font-size:10px;letter-spacing:.5px;padding:0 2px 8px;user-select:none;-webkit-user-select:none}
+.paper{position:relative;background:#fff;box-shadow:0 3px 16px #0003}
+.pageCanvas{display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+.paper .textLayer{z-index:2;overflow:hidden;user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default;touch-action:auto}
+.paper .textLayer span{user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+.paper .pageMarks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.pdfPins{position:absolute;inset:0;z-index:4;pointer-events:none}
+#selectText{font-size:11px;white-space:nowrap;border:1px solid var(--line);padding:6px 9px;min-height:36px}
+#selectText.active{background:#adc9f2;color:#172335}
+#pdfZoom{width:84px}
+#docName{max-width:32%}
+#selectionBar{flex-shrink:0;flex-wrap:wrap;min-height:44px}
+#selectionBar button{min-height:40px}
+#selectionLabel{flex:1;min-width:65px}
+.linkPin{position:absolute;display:flex;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:1px solid #a9c7f4;background:#234467;color:#e8f2ff;font-size:21px;line-height:1;box-shadow:0 2px 7px #0004;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;z-index:5}
+.linkPin:hover,.linkPin:focus-visible{background:#37679c;outline:2px solid #c3dbff;outline-offset:2px}
+.notePins{position:absolute;inset:0;pointer-events:none;z-index:5}
+.notePins .linkPin{width:24px;height:24px;min-height:24px;font-size:19px}
+#inkPins{position:absolute;left:0;top:0;pointer-events:none}
+.linkPopover{position:fixed;z-index:100;width:260px;max-height:65vh;overflow:auto;padding:12px;background:#253140;border:1px solid #7796bd;border-radius:10px;box-shadow:0 10px 40px #0006;color:#e5edf8}
+.linkPopover strong{display:block;margin:0 5px 8px;font-size:12px}
+.linkPopover button{display:block;text-align:left;width:100%;min-height:44px;font-size:12px;border-top:1px solid #ffffff14;border-radius:0}
+.linkHint{font-size:10px;color:var(--muted)}
+#libraryToggle{font-size:20px;min-width:40px;flex-shrink:0}
+.library-hidden #library{display:none}
+.library-open #library{display:flex}
+.card textarea{touch-action:auto;user-select:text;-webkit-user-select:text}
+@media(max-width:1100px){.linkHint{display:none}#docName{max-width:24%}.paneHead{gap:4px}#pdfZoom{width:70px}}
+@media(max-width:760px){.library-open #library{position:absolute;left:0;top:58px;bottom:0;width:235px;z-index:30;box-shadow:12px 0 35px #0007}#docName{max-width:25%}#pdfZoom{width:76px}.brand{font-size:20px}#project{width:110px}#readerFoot{font-size:9px}.pdfPage{margin-bottom:18px}#selectText{min-height:36px}#selectionBar{padding:4px}#selectionBar button{font-size:10px}header{gap:1px}header button{padding:6px}}
+@media(min-width:761px) and (max-width:1000px){.brand small{display:none}aside{width:180px}#reader .paneHead{height:auto;min-height:52px;flex-wrap:wrap;padding:7px 8px}#docName{flex:1;max-width:none}#reader .paneHead>div{width:100%;justify-content:flex-end}#selectText{margin-left:auto}}
+/* Keep Safari from selecting the raster surface. Tap selection uses measured
+   word ranges and our own SVG highlights, not the native Selection API. */
+.paper,.pageCanvas,.pageMarks,.pdfPins{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tapSelect .paper .textLayer,.tapSelect .paper .textLayer span,.tapSelect .paper .textLayer br{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none;cursor:pointer}
+.paper[data-text-state="loading"]::after{content:'Loading selectable text…';position:absolute;right:12px;bottom:12px;background:#253140;color:#e5edf8;padding:6px 9px;font:11px system-ui;border-radius:5px;pointer-events:none}
+.paper[data-text-state="error"]::after{content:'Text could not load. Reopen this document to retry.';position:absolute;left:10px;right:10px;bottom:10px;background:#503a2e;color:#fff0df;padding:10px;font:12px system-ui;border-radius:5px;pointer-events:none}
+/* Separate PDF annotation palette; kept touch-sized and horizontally scrollable. */
+.pdfTools{padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-shrink:0;overflow:hidden}
+.pdfToolRow{display:flex;align-items:center;gap:4px;overflow-x:auto;min-height:40px;scrollbar-width:thin}
+.pdfToolRow button{font-size:11px;white-space:nowrap;min-height:38px;padding:7px 9px}
+.pdfToolRow label{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px;white-space:nowrap}
+.pdfToolRow input[type=color]{width:27px;height:28px;padding:0;border:0;background:none}
+.pdfToolRow input[type=range]{width:70px;padding:0;min-width:50px;accent-color:#accbf7}
+.pdfToolRow select{font-size:10px;padding:5px;min-height:32px;max-width:100px;flex-shrink:0}
+.pdfToolRow output{font-size:10px;width:30px}#pdfToolStatus{display:block;font-size:10px;color:var(--muted);padding:4px 0 0}
+#reader .paneHead{flex-wrap:wrap;height:auto;min-height:52px;padding-top:5px;padding-bottom:5px}
+#reader .paneHead>div{flex-shrink:0}#docName{max-width:none;min-width:60px;flex:1}
+#pdfZoomIn,#pdfZoomOut{font-size:17px;min-width:32px;padding:5px}
+.pdfInk{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden}
+.pdfCommentPins{position:absolute;inset:0;z-index:6;pointer-events:none}
+.commentPin{position:absolute;transform:translate(-50%,-50%);border-radius:7px;min-height:32px;width:32px;padding:0;background:#fff2b2;color:#604d0b;border:1px solid #cbb04a;box-shadow:0 2px 8px #0003;pointer-events:auto;font-size:20px}
+:is(#pdfArea,#pdfArea2).annotating .paper{touch-action:none}:is(#pdfArea,#pdfArea2).annotating .textLayer,:is(#pdfArea,#pdfArea2).annotating .textLayer span{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
+#board,#ink{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.paper .textLayer ::selection{background:#72a9f71a!important}
+#commentText{width:100%;min-height:130px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;font:14px/1.6 system-ui;padding:12px}
+#dialogContent label{display:flex;align-items:center;gap:12px;margin:14px 0}#dialogContent input[type=range]{flex:1}
+@media(max-width:760px){.pdfTools{padding:2px 6px}.pdfToolRow{min-height:36px}.pdfToolRow button{padding:5px 8px;min-height:34px}#pdfToolStatus{display:none}#reader .paneHead{min-height:44px}#reader{min-height:280px}#reader .paneHead>div{width:auto}#selectText{margin-left:0}}
+
+/* Compact chrome and page-attached writing space. */
+header{height:44px;padding:0 12px;gap:8px}main{height:calc(100dvh - 44px)}.brand{font-size:21px}.brand small{display:none}header button{min-height:32px;padding:5px 8px}nav{height:38px;padding:0 10px;flex-shrink:0}.tabs button{min-height:32px;padding:5px 9px}.paneHead,#reader .paneHead{min-height:40px;height:40px;padding:2px 8px;flex-wrap:nowrap}.paneHead small{display:none}.paneHead button{min-height:32px;padding:4px 6px}.paneHead input,.paneHead select{padding:4px}.tools{padding:2px 7px;min-height:38px}.tools button{min-height:32px;padding:2px 8px}.pdfTools{position:relative;padding:2px 6px;display:flex;align-items:center;gap:4px;overflow:visible}.pdfToolRow{min-height:34px;flex:1}.pdfToolRow button{min-height:32px;padding:4px 7px}.inkOptions{flex-shrink:0;font-size:10px}.inkOptions summary{cursor:pointer;padding:7px}.inkOptions[open]>.pdfToolRow{position:absolute;top:100%;left:0;right:0;background:var(--panel);border:1px solid var(--line);padding:8px;z-index:20;box-shadow:0 5px 15px #0005}#pdfToolStatus{display:none}footer{height:25px;padding:5px 10px}:is(#pdfArea,#pdfArea2){padding:12px;overscroll-behavior:contain}.pageSpace{position:relative;background:#171d25;background-image:radial-gradient(#39414c 1px,transparent 1px);background-size:22px 22px;isolation:isolate}.pageSpace>.paper{position:relative;z-index:2}.pageSpace>.pdfInk{z-index:3}.pageSpace>.pdfCommentPins{z-index:5}.spaceHint{position:absolute;bottom:12px;left:16px;font-size:10px;color:#8190a4;pointer-events:none}.pdfInk{pointer-events:none}.pageSpace,.pageSpace *{-webkit-touch-callout:none}:is(#pdfArea,#pdfArea2).annotating,:is(#pdfArea,#pdfArea2).annotating .pageSpace,:is(#pdfArea,#pdfArea2).annotating .paper,:is(#pdfArea,#pdfArea2).annotating .textLayer{touch-action:none!important}:is(#pdfArea,#pdfArea2).annotating .textLayer{pointer-events:none}:is(#pdfArea,#pdfArea2).annotating{user-select:none;-webkit-user-select:none}.marginText{width:220px;max-height:180px;overflow:auto;white-space:pre-wrap;text-align:left;padding:10px;font:13px/1.5 system-ui;transform:none;background:#253249;color:#e3ecff;border-color:#4a6080}.library-open #library{top:44px}@media(min-width:761px) and (max-width:1000px){#reader .paneHead>div{width:auto}#reader .paneHead{flex-wrap:nowrap;padding:2px 5px}#docName{max-width:80px}}@media(max-width:760px){header{height:44px}main{height:calc(100dvh - 44px)}#reader{min-height:220px}.pdfToolRow button{padding:3px 6px}.inkOptions summary{font-size:9px}#saved{font-size:9px}#project{width:90px}}
+
+html,body{height:100%;overflow:hidden}.paneHead{flex-shrink:0}.pageSpace>.pdfInk,.pageSpace>.pdfCommentPins{overflow:hidden}
+
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}textarea,input{user-select:text;-webkit-user-select:text}:is(#pdfArea,#pdfArea2):not(.annotating):not(.tapSelect) .textLayer,:is(#pdfArea,#pdfArea2):not(.annotating):not(.tapSelect) .textLayer span{user-select:text!important;-webkit-user-select:text!important}.pageLabel,.spaceHint{display:none}.pdfPage{margin-bottom:0}.pageSpace{background-color:#171d25}.paper{box-shadow:none}
+
+:is(#pdfArea,#pdfArea2),:is(#pdfArea,#pdfArea2) .paper,:is(#pdfArea,#pdfArea2) .textLayer{touch-action:none!important}
+
+.pdfPage{border-bottom:2px solid #49515d;margin-bottom:2px}.pageSpace{min-width:100%}#board,:is(#pdfArea,#pdfArea2){touch-action:none!important}
+
+.liveInk{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#board,:is(#pdfArea,#pdfArea2).annotating .paper,:is(#pdfArea,#pdfArea2).annotating .pageSpace{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}:is(#pdfArea,#pdfArea2).annotating .textLayer{pointer-events:none!important}
+
+#penDiagnostics{position:fixed;right:12px;bottom:30px;z-index:100;background:#253249;color:#e5edff;border:1px solid #61758e;border-radius:8px;font:12px system-ui;max-width:min(440px,95vw)}#penDiagnostics summary{padding:9px;cursor:pointer}#penDiagnostics>div{padding:8px}#penDiagnostics button{border:1px solid #61758e;margin:3px;min-height:38px}#traceStatus{display:block;padding:6px}#penDiagnostics p{font-size:11px;line-height:1.5}
+
+/* Text controls remain selectable; handwriting surfaces keep the stylus guard. */
+#board .card textarea{user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+.confirmTextLink{margin:0 10px 10px;border:1px solid #93b9eb;background:#294365;font-size:12px}
+#ink .linkedInk{filter:none}
+
+/* Workspace-first layout: one command bar, optional controls, overlay library. */
+header{height:44px;padding:0 10px;gap:10px;position:relative;z-index:50;background:var(--bg)}
+header .brand{font-size:20px;flex-shrink:0}header .tabs{margin-left:auto;gap:2px;background:#ffffff07;border:1px solid var(--line);border-radius:8px;padding:2px}
+header .tabs button{min-height:32px;padding:4px 13px;font-size:12px}#focusWorkspace{white-space:nowrap;min-height:36px;border:1px solid var(--line);font-size:12px}
+#focusWorkspace[aria-pressed=true]{background:#adc9f2;color:#172335}
+main{height:calc(100dvh - 44px)}.workspace{width:100%}
+#workspaceMenu{position:relative;flex-shrink:0}#workspaceMenu>summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font-size:18px;letter-spacing:2px}
+#workspaceMenu>summary::-webkit-details-marker{display:none}#workspaceMenu[open]>summary{background:#ffffff12}
+.workspaceMenuBody{position:absolute;top:43px;right:0;width:min(290px,calc(100vw - 20px));max-height:calc(100dvh - 65px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:6px}
+.workspaceMenuBody>label{font-size:10px;letter-spacing:1.5px;color:var(--muted)}.workspaceMenuBody #project{width:100%;max-width:none;border:1px solid var(--line);padding:9px}.workspaceMenuBody #saved{display:block;margin:0 0 8px;font-size:11px}.workspaceMenuBody>button{text-align:left;min-height:40px}
+#workspaceMenu #penDiagnostics{position:static;max-width:100%;font-size:11px;margin-top:8px}#workspaceMenu #penDiagnostics button{min-height:38px}
+.library-open #library{position:fixed;left:0;top:44px;bottom:0;width:min(280px,85vw);z-index:45;box-shadow:10px 0 40px #0006;padding:20px 14px}.library-hidden #library{display:none}
+#libraryBackdrop{display:none}.library-open #libraryBackdrop{display:block;position:fixed;inset:44px 0 0;z-index:40;border:0;border-radius:0;background:#0005;cursor:default}
+#library .section{align-items:center;min-height:30px}.closeLibrary{font-size:23px;min-height:32px;padding:0 8px;margin:-5px -5px -5px 6px}#library .section #count{margin-left:auto}
+#notes>.paneHead{display:none}#notes>.tools{min-height:42px;height:42px;padding:3px 7px;overflow-x:auto;flex-shrink:0;scrollbar-width:thin}#notes>.tools>*{flex-shrink:0}#notes>.tools #newNote{margin-left:auto;font-size:12px;white-space:nowrap;border-left:1px solid var(--line);border-radius:0;padding-left:10px}
+#notes>footer{display:none}#readerFoot{display:none}#readerFoot:has(button){display:block;height:30px}
+#reader .paneHead{height:38px;min-height:38px}#reader .paneHead #docName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100px}:is(#pdfArea,#pdfArea2){padding:4px}
+#divider{position:relative;width:7px;flex-shrink:0;background:var(--line)}#divider::after{content:'';position:absolute;top:calc(50% - 18px);left:2px;width:3px;height:36px;border-radius:3px;background:#8190a4}
+.focusWorkspace #reader>.paneHead,.focusWorkspace #reader>.pdfTools,.focusWorkspace #notes>.tools{display:none}
+.focusWorkspace :is(#pdfArea,#pdfArea2){padding:0}
+@media(max-width:760px){header{gap:5px;padding:0 6px}header .brand{font-size:17px}header .tabs button{padding:4px 8px;font-size:11px}#focusWorkspace{font-size:11px;padding:4px 7px}#reader{min-height:0}#notes{min-height:0}#divider{width:100%;height:7px}#divider::after{top:2px;left:calc(50% - 18px);height:3px;width:36px}.tools label{display:flex;align-items:center}#reader .paneHead #docName{max-width:75px}}
+@media(max-width:440px){header .brand{display:none}header .tabs{margin-left:0;flex:1;justify-content:center}header .tabs button{padding:4px 8px}#reader .paneHead #docName{display:none}#reader .paneHead{justify-content:space-between}}
+
+/* Case folders use the existing library drawer, keeping the canvas spacious. */
+#caseBadge{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;color:#b9cdec;font-size:12px;min-height:34px;border-left:1px solid var(--line);border-radius:0;padding-left:12px}
+#caseControls{min-height:0;display:flex;flex-direction:column;max-height:42%;flex-shrink:0}.caseHeading,.caseDocumentsHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}.caseHeading strong{font-size:10px;letter-spacing:1px;color:var(--muted)}.caseHeading button,.caseDocumentsHeading button{font-size:11px;padding:5px;min-height:34px;white-space:nowrap}
+#caseList{overflow:auto;min-height:40px;max-height:220px;margin:5px 0 10px}.caseFolder{display:block;width:100%;text-align:left;border:1px solid var(--line);margin-bottom:5px;padding:9px}.caseFolder span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.caseFolder small{display:block;margin:4px 0 0 18px;color:var(--muted);font-size:10px}.caseFolder.active{background:#293c54;border-color:#7598c5;color:#d8e8ff}.caseDocumentsHeading{border-top:1px solid var(--line);padding-top:5px;margin-bottom:8px}.caseDocumentsHeading span{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#caseNameInput{display:block;width:100%;margin-top:6px}#library #documents{flex:1;min-height:45px;max-height:none;margin:10px -4px 18px}#library>.section:first-child{margin-bottom:5px}#library .asideFoot{flex-shrink:0}
+#caseLinkStatus{display:flex;align-items:center;gap:5px;padding:5px 8px;background:#253a53;flex-shrink:0;font-size:11px}#caseLinkStatus[hidden]{display:none}#caseLinkStatus span{flex:1;min-width:0}#caseLinkStatus button{font-size:11px;white-space:nowrap;padding:4px 8px;min-height:34px;border:1px solid #526b8c}
+@media(max-width:1000px){#caseBadge{max-width:130px}header{gap:5px}header .tabs button{padding:4px 9px}}
+@media(max-width:650px){#caseBadge{max-width:110px;font-size:10px;padding:3px 6px}header .brand{display:none}header .tabs button{padding:4px 6px}#caseLinkStatus{flex-wrap:wrap}#caseLinkStatus span{flex-basis:100%}}
+@media(max-width:440px){#caseBadge{max-width:65px}header .tabs{flex:initial}#focusWorkspace{font-size:10px;padding:4px}#workspaceMenu>summary{width:28px}}
+
+/* Text writing remains on the board. Only this mode releases native gestures. */
+#board.textWriting,#board.textWriting .card,#board.textWriting textarea{touch-action:none!important}
+
+#board.textWriting .cardTop{touch-action:none}
+.card.boardTextNote{background:transparent;border-color:transparent;box-shadow:none;border-radius:0}
+.card.boardTextNote.selected{outline:none}
+.card.boardTextNote .cardTop{border-bottom:1px solid var(--line);padding:4px 10px;color:var(--muted)}
+.card.boardTextNote textarea{font:18px/1.8 system-ui;padding:14px 10px;resize:vertical;touch-action:auto;user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+.card.boardTextNote textarea::placeholder{color:var(--muted);font-size:15px}
+.light .card.boardTextNote textarea{color:#233045}
+#writeText{white-space:nowrap;font-size:12px}
+
+/* Ink goes to the canvas; only Text mode makes board text editable. */
+#board.inkWriting .card,#board.inkWriting .card textarea{pointer-events:none}
+#board.inkWriting .cardTop,#board.inkWriting .card button,#board.inkWriting .linkPin{pointer-events:auto}
+#board.inkWriting #ink{z-index:2}
+#board .zoom{z-index:12}
+#board .lassoLayer{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:9;touch-action:none;user-select:none;cursor:crosshair}
+#board.lassoWriting .lassoLayer{display:block}
+.lassoLoop,.lassoFrame{fill:#83b8ff16;stroke:#86baff;stroke-width:1.5}
+.lassoLoop{stroke-dasharray:5 4}.lassoFrame{cursor:move}
+.lassoHandle{fill:#fff;stroke:#528ccb;stroke-width:2;pointer-events:none}
+.lassoLayer [data-corner]{cursor:nwse-resize}
+#notes .tools [data-tool=lasso]{font-size:12px}
+
+.documentRow{display:flex;align-items:center;gap:2px}.documentRow .doc{flex:1;min-width:0}.deleteItem{color:#efa6a6;font-size:11px;flex-shrink:0}.caseDocumentsHeading>div{display:flex;gap:2px}.dialogActions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}#operationProgress{width:100%;height:16px}#dialog p{line-height:1.6}
+
+/* Link symbols carry the affordance without per-stroke offscreen blur buffers. */
+#ink path{pointer-events:none!important}
+.pdfToolRow input[type=range]{touch-action:none;user-select:none;-webkit-user-select:none;height:32px;min-width:90px}
+/* Case library and focused workspace */
+#homeScreen{display:none;min-height:100dvh;padding:32px max(24px,calc((100vw - 1120px)/2));background:radial-gradient(ellipse at 85% 0%,#27374770,transparent 55%),#15191e;color:#e3e8ef;overflow:auto}
+body.atHome>header,body.atHome>main{display:none}body.atHome #homeScreen{display:block}body.atHome .libraryBackdrop{display:none!important}
+.homeTop,.homeIntro,.homeFilters,.caseActions{display:flex;align-items:center;justify-content:space-between;gap:16px}.homeTop{padding-bottom:64px}.homeBrand{font-size:28px;font-weight:550;letter-spacing:-1px;color:#c3dbff}.homeTop button{color:#a8b7ca;border:1px solid #34404d;margin-left:6px}.homeEyebrow{font-size:10px;letter-spacing:2px;color:#91b9dd}.homeIntro h1{font:400 40px/1.2 Georgia,serif;margin:12px 0}.homeIntro p{color:#98a7b8;line-height:1.6}.homeIntro .primary{padding:12px 20px;white-space:nowrap}.continueCase{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin:28px 0 32px;padding:22px 26px;background:#233043;border:1px solid #3a5068;border-radius:14px}.continueCase>span:first-child{font-size:10px;letter-spacing:1px;color:#acc8ee}.continueCase strong{display:block;font-size:22px;letter-spacing:0;color:#eaf2ff;margin:8px 0}.continueCase small{font-size:12px;letter-spacing:0;color:#9bacc1}.continueCase>span:last-child{font-size:26px}.homeFilters{margin:24px 0 18px}.homeFilters label{flex:1}.homeFilters input{width:100%;max-width:440px;padding:12px 14px}.homeFilters select{padding:12px}.homeFilters>span{font-size:12px;color:#8c9bad;white-space:nowrap}#homeCases{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}.homeCase{background:#1d242d;border:1px solid #303b49;border-radius:14px;overflow:hidden}.caseOpen{display:block;text-align:left;width:100%;border-radius:0;padding:22px;min-height:185px}.folderIcon{font-size:32px;color:#a6c6ef}.caseOpen h2{font-size:17px;line-height:1.4;font-weight:550;margin:12px 0;overflow-wrap:anywhere}.caseOpen p{font-size:12px;color:#9eacbd}.caseOpen small{font-size:10px;color:#8394a8}.caseActions{justify-content:flex-end;border-top:1px solid #303b49;padding:4px 10px}.caseActions button{font-size:11px;color:#acb9ca}.caseActions [data-delete]{color:#dca8a8}.homeFoot{margin:38px 0 0;font-size:11px;color:#7d8da0}.homeNoResults{padding:32px;color:#9baabd}.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#caseControls .caseHeading,#caseList,#caseControls .caseDocumentsHeading>div{display:none!important}#caseBadge{white-space:nowrap}#library>.section:first-child{font-size:0}#library>.section:first-child:before{content:'CASE DOCUMENTS';font-size:10px}
+@media(max-width:760px){#homeScreen{padding:22px 18px}.homeTop{padding-bottom:32px}.homeBrand{font-size:24px}.homeIntro{align-items:flex-start;flex-direction:column}.homeIntro h1{font-size:32px}.homeFilters{flex-wrap:wrap}.homeFilters label{min-width:180px}.homeFilters>span{display:none}#homeCases{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+/* Build 26: slim separator; visible grip is small, touch target stays 44px. */
+#divider{width:1px;min-width:1px;background:var(--line);z-index:20;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:col-resize;overflow:visible}
+#divider::before{content:'';position:absolute;inset:0 -9px;background:transparent}
+#divider::after{content:'‹ ›';box-sizing:border-box;position:absolute;top:50%;left:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:#202a36;border:1px solid #9abfff;color:#c8dcfa;font-size:15px;line-height:22px;text-align:center;box-shadow:0 0 0 9px transparent}
+#divider:focus-visible::after{outline:2px solid #c8dcfa;outline-offset:3px}
+#divider{isolation:isolate}#divider:focus{outline:none}
+.pdfViewport{position:relative;flex:1;min-height:0;display:flex;overflow:hidden}.pdfViewport :is(#pdfArea,#pdfArea2){flex:1;min-width:0;scrollbar-width:none}.pdfViewport :is(#pdfArea,#pdfArea2)::-webkit-scrollbar{width:0;height:6px}
+.pdfScrollRail{position:absolute;right:2px;top:4px;bottom:4px;width:22px;z-index:15;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.pdfScrollRail::before{content:'';position:absolute;top:0;bottom:0;left:9px;width:4px;border-radius:4px;background:#7a8da522}
+.pdfScrollThumb{position:absolute;top:0;left:7px;width:8px;min-height:36px;border-radius:8px;background:#8198b9b3;will-change:transform}.pdfScrollRail:hover .pdfScrollThumb,.pdfScrollRail:focus-visible .pdfScrollThumb{background:#accdf8}.pdfScrollRail[hidden]{display:none}
+@media(max-width:760px){#divider{height:1px;min-height:1px;width:100%;cursor:row-resize}#divider::before{inset:-9px 0}#divider::after{top:50%;left:50%;width:26px;height:26px;transform:translate(-50%,-50%) rotate(90deg)}}
+.wordImportProgress{max-width:360px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;padding:24px}.wordImportProgress::backdrop{background:#0009}.wordImportProgress small{color:var(--muted)}
+#divider .dividerGrip{position:absolute;width:44px;height:44px;left:50%;top:50%;transform:translate(-50%,-50%);background:transparent}#divider::after{pointer-events:none}
+/* Build 27: compact workspace chrome and left-edge document scrollbar. */
+header{height:40px;gap:6px}main{height:calc(100dvh - 40px)}
+.library-open #library{top:40px}.library-open #libraryBackdrop{top:40px}
+#reader .paneHead{height:34px;min-height:34px}#notes>.tools{height:38px;min-height:38px}
+.pdfTools{padding-top:0;padding-bottom:0}.pdfToolRow{min-height:32px}
+.pdfScrollRail{left:2px;right:auto}
+#caseReviewButton{white-space:nowrap;font-size:12px;border:1px solid var(--line)}
+#panes[hidden],#caseReview[hidden]{display:none!important}
+#caseReview{flex:1;min-height:0;overflow:auto;padding:12px;background:var(--bg);touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.reviewHeading,.reviewProgress,.reviewActions,.reviewReference{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reviewHeading>div{flex:1;min-width:210px}.reviewHeading h2{font-size:16px;margin:0 0 4px}.reviewHeading small{color:var(--muted)}
+#caseReview button,#caseReview summary,#caseReview select{min-height:40px}#caseReview button{border:1px solid var(--line);font-size:12px}
+.reviewProgress{padding:10px 0;font-size:12px}.reviewProgress progress{width:90px;height:7px}.reviewProgress strong{margin-left:auto;font-weight:500}.reviewWarning{color:#dda45d}
+.reviewSection{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}.reviewSection>summary{padding:10px;font-size:14px;cursor:pointer}.reviewSection small{color:var(--muted);font-size:11px}.reviewSectionBody{padding:0 10px 10px}.reviewSectionBody>p{font-size:12px;color:var(--muted)}
+.reviewEntry{border-top:1px solid var(--line);margin-top:8px}.reviewEntry>summary{padding:10px 2px;cursor:pointer;overflow-wrap:anywhere}.reviewEntryBody{padding:4px 0 12px}.reviewFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+#caseReview label{font-size:12px;color:var(--muted)}.reviewFields label{display:flex;flex-direction:column;gap:4px}#caseReview textarea{width:100%;resize:vertical;min-height:40px;font:14px/1.5 system-ui;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:inherit;user-select:text;-webkit-user-select:text;touch-action:auto}
+.reviewReference label{display:flex;flex-direction:column;gap:4px}.reviewReference label:first-child{flex:1;min-width:180px}.reviewReference select{width:100%}.reviewReference input{width:75px}.reviewAudit>label,.reviewAudit>div>label{display:flex;align-items:center;gap:10px;min-height:44px}.reviewAudit input[type=checkbox],.reviewActions input{width:20px;height:20px}.reviewAudit textarea{max-width:650px}.reviewAudit>div{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+@media(max-width:760px){header .brand{display:none}header{gap:2px;padding:0 4px}#caseReviewButton{font-size:11px;padding:4px}.reviewFields{grid-template-columns:1fr}.reviewProgress strong{margin-left:0}#caseReview{padding:8px}}
+
+/* Notebook sections: one compact control row; canvas remains unbounded. */
+#notebookBar{display:flex;align-items:center;gap:5px;min-height:36px;padding:2px 7px;background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0}
+#notebookBar label{font-size:11px;color:var(--muted)}#notebookBar select{flex:1;min-width:70px;max-width:300px;padding:5px;font-size:12px;min-height:32px}#notebookBar button{font-size:11px;min-height:32px;padding:4px 7px;white-space:nowrap}
+#notebookName{width:100%;margin:8px 0}.focusWorkspace #notebookBar{display:none}
+@media(max-width:1000px){#notebookBar label{display:none}}
+
+/* Build 29: lightweight notebook paper patterns, attached to canvas coordinates. */
+#board[data-background]{--paper-line:#38404b;background-position:var(--paper-x,0px) var(--paper-y,0px)}
+.light #board[data-background]{--paper-line:#bbc5d2}
+#board[data-background=dotted]{background-image:radial-gradient(var(--paper-line) 1px,transparent 1px);background-size:var(--dot-step,22px) var(--dot-step,22px)}
+#board[data-background=ruled]{background-image:linear-gradient(to bottom,var(--paper-line) 1px,transparent 1px);background-size:100% var(--rule-step,32px)}
+#board[data-background=plain]{background-image:none}
+#notebookBar{overflow-x:auto}#notebookBar #notebookBackground{flex:0 0 78px;width:78px;min-width:78px;font-size:11px}#notebookBar>button{flex-shrink:0}
+
+/* Home has a bounded scrollport inside the intentionally locked app body. */
+body.atHome #homeScreen{height:100dvh;height:100svh;min-height:0;max-height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+#board[data-paper-color=yellow]{background-color:#fff4cf;--paper-line:#d5c89e}
+#board[data-paper-color=white]{background-color:#fff;--paper-line:#d2d7df}
+#board:is([data-paper-color=yellow],[data-paper-color=white]) .boardTextNote textarea{color:#233045}
+#board:is([data-paper-color=yellow],[data-paper-color=white]) #boardHint{color:#59687b}
+#notebookBar #notebookPaperColor{flex:0 0 104px;min-width:104px;font-size:11px}
+.dualPdfControls{display:flex;gap:4px;align-items:center;padding:2px 6px;border-bottom:1px solid var(--line);flex-shrink:0}.dualPdfControls>*{font-size:11px;min-height:32px;padding:4px 6px}
+#dualPdfHost{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}#dualPdfHost.horizontal{flex-direction:row}
+.dualPdfPane{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;overflow:hidden}.dualPdfPane[hidden],#pdfPairDivider[hidden]{display:none!important}
+#primaryPdfPane>.paneHead{overflow-x:auto}#primaryPdfPane .pdfToolRow{overflow-x:auto;flex-shrink:0}#primaryPdfPane .paneHead>div{flex-shrink:0}
+.secondaryHead,.secondaryNavigation,.secondaryTools{display:flex;align-items:center;gap:3px;padding:2px 5px;overflow-x:auto;flex-shrink:0;border-bottom:1px solid var(--line)}.secondaryHead select{flex:1;min-width:0}.secondaryHead>*{min-height:32px;font-size:11px;padding:4px}.secondaryNavigation>*{flex-shrink:0;font-size:11px;min-height:32px;padding:4px}.secondaryNavigation input{width:45px}.secondaryNavigation select{width:85px}.secondaryTools button{min-height:32px;font-size:11px;padding:4px 6px;white-space:nowrap}.secondaryStyle{flex-shrink:0;font-size:11px;padding:3px 6px;background:var(--panel)}.secondaryStyle summary{min-height:28px;cursor:pointer}.secondaryStyle>div{display:flex;flex-wrap:wrap;gap:5px}.secondaryStyle input[type=color]{width:30px;padding:0}.secondaryStyle input[type=range]{touch-action:none}
+#pdfPairDivider{height:5px;flex:0 0 5px;background:var(--line);position:relative;touch-action:none;cursor:row-resize;z-index:16}#pdfPairDivider::after{content:'↕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#263344;color:#bcd5f5;text-align:center;line-height:30px;border:1px solid #7185a0}#pdfPairDivider::before{content:'';position:absolute;inset:-8px 0}.horizontal>#pdfPairDivider{height:auto;width:5px;cursor:col-resize}.horizontal>#pdfPairDivider::before{inset:0 -8px}.horizontal>#pdfPairDivider::after{content:'↔'}
+#secondaryPdfPane .pdfViewport{flex:1;min-height:0}.focusWorkspace .dualPdfControls,.focusWorkspace #primaryPdfPane>.paneHead,.focusWorkspace #primaryPdfPane>.pdfTools,.focusWorkspace .secondaryNavigation,.focusWorkspace .secondaryTools,.focusWorkspace .secondaryStyle{display:none}
+
+.secondarySearch{font-size:11px;padding:3px 6px;flex-shrink:0}.secondarySearch summary{min-height:28px;cursor:pointer}.secondarySearch form{display:flex}.secondarySearch input{flex:1;min-width:0}.secondarySearch>div{max-height:120px;overflow:auto}.secondarySearch>div button{display:block;text-align:left;width:100%;font-size:11px}.focusWorkspace .secondarySearch{display:none}

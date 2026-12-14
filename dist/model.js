@@ -1,0 +1,6 @@
+export const uid=()=>crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+export const worldPoint=(p,v)=>({x:(p.x-v.x)/v.z,y:(p.y-v.y)/v.z});
+export const normalizeRect=(r,b)=>({x:(r.left-b.left)/b.width,y:(r.top-b.top)/b.height,w:r.width/b.width,h:r.height/b.height});
+export function remapRange(range,before,after){let a=0;while(a<before.length&&a<after.length&&before[a]===after[a])a++;let b=before.length,c=after.length;while(b>a&&c>a&&before[b-1]===after[c-1]){b--;c--}if(b<=range.start)return {...range,start:range.start+c-b,end:range.end+c-b};if(a>=range.end)return range;return {...range,orphaned:true};}
+export const fresh=()=>({version:1,id:uid(),name:'Untitled research',docs:[],cards:[],strokes:[],anchors:[],links:[],marks:[],pdfAnnotations:[],viewport:{x:30,y:30,z:1},active:null,page:1});
+export function validate(s){if(s?.version!==1||!Array.isArray(s.docs)||!Array.isArray(s.cards)||!Array.isArray(s.links)||!Array.isArray(s.anchors)||!Array.isArray(s.strokes)||!Array.isArray(s.marks))throw Error('Not a supported Margin backup');for(const d of s.docs)if(typeof d.id!=='string'||(typeof d.data!=='string'&&!(d.data instanceof Blob)))throw Error('Invalid PDF record');return s;}
