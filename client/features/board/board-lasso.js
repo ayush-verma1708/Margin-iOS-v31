@@ -6,6 +6,7 @@ export function bounds(strokes){
  for(const s of strokes)for(const p of s.points){const h=(s.width||1)/2;x=Math.min(x,p.x-h);y=Math.min(y,p.y-h);r=Math.max(r,p.x+h);b=Math.max(b,p.y+h)}
  return Number.isFinite(x)?{x,y,r,b}:null;
 }
+
 function inside(p,poly){
  let hit=false;
  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
@@ -14,21 +15,25 @@ function inside(p,poly){
  }
  return hit;
 }
+
 export function enclosed(strokes,poly){
  if(poly.length<3)return [];
  const box=bounds([{points:poly,width:1}]);
  return strokes.filter(s=>s.points.length&&s.points.every(p=>p.x>=box.x&&p.x<=box.r&&p.y>=box.y&&p.y<=box.b&&inside(p,poly)));
 }
+
 export function resize(anchor,start,end){
  const dx=start.x-anchor.x,dy=start.y-anchor.y;
  const k=Math.min(100,Math.max(.04,1+((end.x-start.x)*dx+(end.y-start.y)*dy)/(dx*dx+dy*dy||1)));
  return {k,x:anchor.x*(1-k),y:anchor.y*(1-k)};
 }
+
 const identity=()=>({k:1,x:0,y:0});
 const map=(p,m)=>({...p,x:p.x*m.k+m.x,y:p.y*m.k+m.y});
 export function applyTransform(strokes,m){
  for(const s of strokes){s.points=s.points.map(p=>map(p,m));s.width*=m.k}
 }
+
 const ns='http://www.w3.org/2000/svg';
 export function installLasso(board,getState,checkpoint,commit,notify,beforeStart=()=>{},candidates=null){
  const svg=document.createElementNS(ns,'svg');svg.classList.add('lassoLayer');svg.setAttribute('aria-hidden','true');board.append(svg);

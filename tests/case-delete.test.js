@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {withoutDocument,withoutCase} from '../apps/web/src/features/cases/case-delete.js';import {migrateCases,newCase} from '../apps/web/src/features/cases/cases.js';
+import {withoutDocument,withoutCase} from '../client/features/cases/case-delete.js';import {migrateCases,newCase} from '../client/features/cases/cases.js';
 test('deleting a PDF drops source links and annotations but preserves shared ink, notes and other PDF links',()=>{
  const c=newCase('Case');c.docs=[{id:'a'},{id:'b'}];c.active='a';c.page=8;c.strokes=[{id:'ink'}];c.cards=[{id:'excerpt',text:'Keep this',source:'pa'},{id:'note',text:'Shared'}];
  c.anchors=[{id:'pa',doc:'a'},{id:'pb',doc:'b'},{id:'n',object:'note'}];c.links=[{a:'pa',b:'n'},{a:'pa',b:'pb'},{a:'pb',b:'n'}];c.marks=[{doc:'a'},{doc:'b'}];c.pdfAnnotations=[{doc:'a',surface:'margin'},{doc:'b'}];

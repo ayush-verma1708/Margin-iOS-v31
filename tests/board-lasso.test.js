@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {enclosed,resize,applyTransform,bounds} from '../apps/web/src/features/board/board-lasso.js';
+import {enclosed,resize,applyTransform,bounds} from '../client/features/board/board-lasso.js';
 test('freehand lasso selects whole strokes, excluding ink in the notch of a concave loop',()=>{
  const poly=[[0,0],[10,0],[10,4],[4,4],[4,10],[0,10]].map(([x,y])=>({x,y}));
  const s=(x,y)=>({points:[{x,y},{x:x+.5,y:y+.5}],width:1});
@@ -13,7 +13,7 @@ test('resize fixes opposite corner, scales ink proportionally and preserves link
  assert.deepEqual(s.points,[{x:10,y:10},{x:50,y:30}]);assert.equal(s.width,4);assert.equal(s.id,'linked');
  applyTransform([s],{k:1,x:-5,y:3});assert.deepEqual(bounds([s]),{x:3,y:11,r:47,b:35});
 });
-import {installLasso} from '../apps/web/src/features/board/board-lasso.js';
+import {installLasso} from '../client/features/board/board-lasso.js';
 function lassoFixture(){
  const captures=new Set();
  const el=()=>({attrs:{},children:[],classList:{add(){}},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},append(n){this.children.push(n)},replaceChildren(){this.children=[]},getBoundingClientRect(){return {left:0,top:0}},setPointerCapture(id){captures.add(id)},hasPointerCapture(id){return captures.has(id)},releasePointerCapture(id){captures.delete(id)}});

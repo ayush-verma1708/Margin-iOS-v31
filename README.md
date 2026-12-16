@@ -1,5 +1,21 @@
 # Build 30: Two PDFs and notebook colours
 
+For a full codebase onboarding guide, see [Margin architecture](docs/ARCHITECTURE.md).
+
+## Backend development status
+
+A PostgreSQL/Express API scaffold is available in `server/`, but the current
+client still uses local IndexedDB and does not sign in, upload PDFs, or sync
+changes to that API. The client/server migration is incomplete; starting the
+API does not migrate or expose existing local cases.
+
+For backend development, start Docker Desktop and run
+`docker compose up -d database`. Copy `server/.env.example` to the
+repository-root `.env`, replace
+`JWT_SECRET` with a random secret of at least 32 characters, then run
+`npm run server:dev`. The API applies its initial PostgreSQL schema on startup.
+The sample database credentials are only for local development.
+
 - Home now has a bounded finger-scroll area on iPad instead of overflowing the locked app body.
 - Choose App theme, Light yellow or White in the right notebook toolbar. Each section remembers its colour independently of Dotted/Ruled/Plain.
 - Tap **＋ Second PDF** above the reader, choose a document from the same case, and select Top and bottom or Side by side. Drag the circular divider to resize. Each pane has its own page position, zoom, selection and annotation tools. Both share the case notes, cross-links and backup data.
@@ -89,18 +105,23 @@ was completed on your iPad here.
 
 ## Continuing development
 
-Edit dist/ for the app's web UI; npm run ios:sync stages it and updates the
+Edit `client/` for the application source. Home is organized under
+`client/screens/home/` with React MVP boundaries and registered by
+`client/router.js`; other workspace areas continue to use their existing
+controllers during the staged migration. Run `npm run dev` for browser
+development and `npm run ios:sync` to build/stage web assets and update the
 Xcode project. Build over your existing installation with the same identifier
-and signing team. Don't delete ios/ or run cap add ios again: that folder holds
-the native project, app icon, splash images and privacy manifest. Keep the ZIP
-or track it in a private Git repo for the next ChatGPT development session.
+and signing team. Don't delete `ios/` or run `cap add ios` again: that folder
+holds the native project, app icon, splash images and privacy manifest.
 
-- dist/: build-25 HTML, JS, CSS, local PDF.js, plus iOS backup adapter.
-- scripts/stage.mjs: stages www/ and gives the two active PDF.js module assets
-  .js extensions to avoid custom-scheme MIME ambiguity; their bytes are unchanged.
+- `client/`: editable HTML, JavaScript/JSX, CSS, local PDF.js, and features.
+- `vite.config.js`: builds the web source to `www/`; Vite compiles the React view
+  and preserves the local PDF worker asset.
+- `tools/scripts/stage.mjs`: copies production web output into the generated
+  iOS asset directory.
 - ios/App/App.xcodeproj: native Swift target for iPhone and iPad using Capacitor
   and Swift Package Manager. Local plugins resolve relative to node_modules.
-- ios/App/App/public/: synced, bundled web assets. Generated from dist/, not an
+- ios/App/App/public/: synced, bundled web assets. Generated from `www/`, not an
   independent source tree. No server.url is configured.
 - tests/: 77 regression tests, including gesture ownership, streaming restore, storage-failure safety and deletion. npm test runs all.
 - scripts/verify-ios.mjs: checks bundle parity, plugin registration, local PDF

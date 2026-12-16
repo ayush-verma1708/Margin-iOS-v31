@@ -1,5 +1,5 @@
-import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import {undoState} from '../apps/web/src/features/board/undo-state.js';
-const source=readFileSync(new URL('../apps/web/src/app.js',import.meta.url),'utf8');
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import {undoState} from '../client/features/board/undo-state.js';
+const source=readFileSync(new URL('../client/app.js',import.meta.url),'utf8');
 function fixture(saved=true){const calls=[],state={id:'case',active:'pdf',page:4},elements=new Map();const $=s=>{if(!elements.has(s))elements.set(s,{scrollTop:555,scrollLeft:90,replaceChildren(){calls.push('clear:'+s)}});return elements.get(s)};
  const ctx={state,homeBusy:false,ready:true,operationBusy:false,pdf:{},saveTimer:0,clearTimeout,Date,requestAnimationFrame:f=>f(),libraryAvailable:()=>true,boardGlide:{stop(){}},flushBoardTransform(){},pdfReader:{zoom:1.5,setZoom:async()=>{}},flushSave:async()=>{calls.push('save');return saved},resetCaseView(){calls.push('reset')},boardVisibility:{entries:['old']},strokeIndex:{reset(){}},homeUI:{show(){calls.push('home')},hide(){calls.push('workspace')}},$: $,switchCase:async id=>{calls.push('open:'+id)},renderCases(){},save(){},toast:m=>calls.push(m)};
  vm.runInNewContext(source.slice(source.indexOf('async function showHome(){'),source.indexOf('// All destructive library operations')),ctx);return {ctx,calls,state};}

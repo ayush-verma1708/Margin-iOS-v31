@@ -5,7 +5,7 @@ import {remapReview} from './features/cases/case-review-model.js';
 import {prepareDocument} from './features/documents/word-import.js';
 import {installDivider,installPdfScrollbar} from './shared/panel-controls.js';
 import {undoState} from './features/board/undo-state.js';
-import {installHome} from './features/cases/home.js';
+import {createScreenRouter} from './router.js';
 import {IncrementalStore,expandStored} from './features/documents/incremental-store.js';
 import {StrokeIndex} from './features/board/stroke-index.js';
 import {ScrollGlide} from './features/documents/scroll-glide.js';
@@ -254,7 +254,7 @@ dualReader=installDualReader({getCase:()=>state,isWriting,canChange:libraryAvail
 });
 installCasesUI();
 reviewUI=installCaseReview({getCase:()=>state,canOpen:()=>{if(!libraryAvailable()||homeBusy)return false;boardGlide.stop();flushBoardTransform();pdfAnnotations.glide.stop();return true},save,navigate:async({doc,page})=>{if($('#reader').style.display==='none')$('[data-mode=split]').click();await openDoc(doc,page);await pdfReader.go(page)},toast});
-homeUI=installHome({getLibrary:()=>library,isReady:()=>ready,openCase:enterCase,createCase:()=>caseNameDialog(),renameCase:c=>caseNameDialog(c),deleteCase:c=>deleteCase(c),backup:()=>$('#backup').click(),restore:()=>$('#restore').click()});homeUI.show();
+homeUI=createScreenRouter({homeActions:{getLibrary:()=>library,isReady:()=>ready,openCase:enterCase,createCase:()=>caseNameDialog(),renameCase:c=>caseNameDialog(c),deleteCase:c=>deleteCase(c),backup:()=>$('#backup').click(),restore:()=>$('#restore').click()}}).home;homeUI.show();
 
 function installCasesUI(){
  const controls=document.createElement('div');controls.id='caseControls';controls.innerHTML='<div class="caseHeading"><strong>CASE FOLDERS</strong><button id="newCase" title="Create a case folder">＋ New case</button></div><div id="caseList" role="list" aria-label="Case folders"></div><div class="caseDocumentsHeading"><span id="caseDocumentsLabel">DOCUMENTS</span><div><button id="renameCase" title="Rename this case">Rename</button><button id="deleteCase" class="deleteItem" title="Delete this case">Delete case</button></div></div>';
@@ -327,6 +327,7 @@ async function deleteDocument(id){
  clearTimeout(saveTimer);if(!await flushSave())return;operationBusy=true;showOperation('Deleting PDF');
  try{const next={...library,cases:library.cases.map(c=>c===owner?withoutDocument(c,id):c)};await persistReplacement(next,[id]);await displayLibrary(next);toast('PDF deleted. Shared notes kept.');}catch(e){toast('Could not delete PDF: '+e.message)}finally{endOperation();save()}
 }
+
 async function deleteCase(target=state){
  if(!libraryAvailable())return;const owner=target;
  if(!await confirmAction('Delete case?',`Delete “${owner.name}” and all ${owner.docs.length} PDFs, annotations, shared notes and links in it? This cannot be undone. Export a backup first if needed.`,'Delete case'))return;
@@ -334,6 +335,7 @@ async function deleteCase(target=state){
  clearTimeout(saveTimer);if(!await flushSave())return;operationBusy=true;showOperation('Deleting case');
  try{const next=withoutCase(library,owner.id);await persistReplacement(next,owner.docs.map(d=>d.id));await displayLibrary(next);toast('Case deleted.');}catch(e){toast('Could not delete case: '+e.message)}finally{endOperation();save()}
 }
+
 async function restoreBackup(event){
  const input=event.target,file=input.files[0];if(!file)return;
  let committed=false,started=false;const staged=[];

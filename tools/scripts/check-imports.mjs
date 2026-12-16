@@ -10,7 +10,7 @@ function walk(directory) {
 }
 
 const bad = [];
-for (const file of walk('apps/web/src').filter(file => file.endsWith('.js'))) {
+for (const file of walk('client').filter(file => file.endsWith('.js'))) {
   const source = fs.readFileSync(file, 'utf8');
   for (const match of source.matchAll(/(?:from\s*|import\()['"]([^'"]+)['"]/g)) {
     const specifier = match[1].split('?')[0];

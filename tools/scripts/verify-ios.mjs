@@ -4,13 +4,12 @@ import path from 'node:path';
 const publicDir = 'ios/App/App/public';
 const required = [
   'index.html',
-  'app.js',
-  'style.css',
-  'vendor/pdf.compat.min.js',
-  'vendor/pdf.worker.compat.min.js',
-  'vendor/word-converter.js',
-  'vendor/review-pdf.js',
-  'vendor/word-fonts/DejaVuSans.ttf',
+  'index.js',
+  'assets/index.css',
+  'assets/pdf.worker.compat.min.js',
+  'assets/word-converter.js',
+  'assets/review-pdf.js',
+  'assets/DejaVuSans.ttf',
 ];
 
 for (const file of required) {

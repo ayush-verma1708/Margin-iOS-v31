@@ -1,12 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {indexedDB,IDBObjectStore} from 'fake-indexeddb';
-import {IncrementalStore,expandStored} from '../apps/web/src/features/documents/incremental-store.js';
-import {migrateCases,newCase,caseMetadata,hydrateCases} from '../apps/web/src/features/cases/cases.js';
-import {StrokeIndex} from '../apps/web/src/features/board/stroke-index.js';
-import {undoState} from '../apps/web/src/features/board/undo-state.js';
-import {applyTransform} from '../apps/web/src/features/board/board-lasso.js';
-import {RenderQueue} from '../apps/web/src/features/documents/render-queue.js';
-import {orderedCases} from '../apps/web/src/features/cases/home.js';
+import {IncrementalStore,expandStored} from '../client/features/documents/incremental-store.js';
+import {migrateCases,newCase,caseMetadata,hydrateCases} from '../client/features/cases/cases.js';
+import {StrokeIndex} from '../client/features/board/stroke-index.js';
+import {undoState} from '../client/features/board/undo-state.js';
+import {applyTransform} from '../client/features/board/board-lasso.js';
+import {RenderQueue} from '../client/features/documents/render-queue.js';
+import {orderedCases} from '../client/screens/home/home-model.js';
 const read=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 const done=tx=>new Promise((a,b)=>{tx.oncomplete=a;tx.onerror=tx.onabort=()=>b(tx.error)});
 async function database(){const r=indexedDB.open('test-'+Math.random(),3);r.onupgradeneeded=()=>{for(const name of ['projects','documents','records'])r.result.createObjectStore(name)};return read(r)}

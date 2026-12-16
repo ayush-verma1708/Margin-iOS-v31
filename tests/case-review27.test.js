@@ -1,12 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {indexedDB} from 'fake-indexeddb';
-import {emptyReview,addEntry,registerDocuments,reorder,reviewStats,referenceTarget,reportHTML,validateReview} from '../apps/web/src/features/cases/case-review-model.js';
-import {migrateCases,newCase,hydrateCases,validateCases} from '../apps/web/src/features/cases/cases.js';
-import {IncrementalStore,expandStored} from '../apps/web/src/features/documents/incremental-store.js';
-import {backupBlob} from '../apps/web/src/features/documents/pdf-files.js';
-import {readBackup} from '../apps/web/src/features/documents/backup-reader.js';
-import {withoutDocument} from '../apps/web/src/features/cases/case-delete.js';
-import {undoState} from '../apps/web/src/features/board/undo-state.js';
+import {emptyReview,addEntry,registerDocuments,reorder,reviewStats,referenceTarget,reportHTML,validateReview} from '../client/features/cases/case-review-model.js';
+import {migrateCases,newCase,hydrateCases,validateCases} from '../client/features/cases/cases.js';
+import {IncrementalStore,expandStored} from '../client/features/documents/incremental-store.js';
+import {backupBlob} from '../client/features/documents/pdf-files.js';
+import {readBackup} from '../client/features/documents/backup-reader.js';
+import {withoutDocument} from '../client/features/cases/case-delete.js';
+import {undoState} from '../client/features/board/undo-state.js';
 const read=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 test('empty optional workflows, registration is idempotent, entries reorder and readiness revokes',()=>{
  const c=newCase('Case'),r=emptyReview(),other=emptyReview();assert.equal(c.review,undefined);const docs=[{id:'d',name:'Test',pages:3}];registerDocuments(r,docs);registerDocuments(r,docs);assert.equal(r.entries.documents.length,1);assert.equal(other.entries.documents.length,0);const entry=addEntry(r,'documents');reorder(r,'documents',entry.id,-1);assert.equal(r.entries.documents[0],entry);assert.equal(reviewStats(r,docs).pending,2);r.entries.documents[0].complete=true;assert.equal(reviewStats(r,docs).reviewed,1);assert.equal(reviewStats(r).ready,false);r.override=true;assert.equal(reviewStats(r).overridden,true);r.audit.fill(true);assert.equal(reviewStats(r).ready,true);r.audit[0]=false;assert.equal(reviewStats(r).ready,false);assert.equal(reviewStats(r).overridden,true);

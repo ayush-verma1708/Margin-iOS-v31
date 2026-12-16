@@ -8,7 +8,7 @@ await build({
   bundle: true,
   format: 'esm',
   platform: 'browser',
-  outdir: 'apps/web/src/vendor',
+  outdir: 'client/vendor',
   entryNames: '[name]',
   minify: true,
   sourcemap: false,
