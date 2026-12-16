@@ -59,14 +59,74 @@ Margin has two main experiences:
    board, and an optional second PDF pane.
 
 The web application runs in a WKWebView when packaged by Capacitor.
-`client/app.js` is the central application controller: it
-opens IndexedDB, owns the active case, connects DOM events, starts the PDF
-reader and board systems, and coordinates saves and undo history.
+`client/app.js` is the application composition root: it opens IndexedDB, owns
+the active case, initializes readers and board systems, and connects screen
+events to feature controllers. Document import/open workflows, case
+delete/restore operations, and undo/redo history live in separate modules.
 
 The client has no login or API calls today. PDF bytes, case metadata, notes,
 handwriting, and cross-links are stored locally on the device. The new server
 can be run separately for backend development, but its data is not synchronized
 with the app.
+
+## Start here: common files
+
+Use this as the practical map for day-to-day changes. Most product behavior
+currently lives in the client. The server is a separate API foundation and is
+not yet connected to the client.
+
+| If you are changing… | Start with… | Responsibility |
+| --- | --- | --- |
+| Page shell and workspace layout | [`client/index.html`](../client/index.html) | Shared DOM for Home, PDF panes, board, dialogs, and controls. |
+| Startup and cross-feature wiring | [`client/app.js`](../client/app.js) | Opens local storage, owns active state, initializes readers and board systems, and connects UI events to feature controllers. |
+| Home screen | [`client/router.js`](../client/router.js) and [`client/screens/home/`](../client/screens/home/) | Registers Home. `home-view.jsx` is layout; `home-presenter.js` handles UI actions/view models; `home-model.js` contains pure ordering/filter logic; `home.js` mounts React. |
+| Case data and lifecycle | [`client/features/cases/`](../client/features/cases/) | Case creation/migration, deletion and restore workflows (`case-lifecycle.js`), notebook sections, and case-review behavior. |
+| PDF reading, imports, annotations, backup/restore | [`client/features/documents/`](../client/features/documents/) | PDF.js integration, import/open workflows (`document-workflow.js`), reader lifecycle, annotations, conversion, and backup handling. |
+| Handwriting and board interactions | [`client/features/board/`](../client/features/board/) and [`client/core/workspace-history.js`](../client/core/workspace-history.js) | `board-input.js` owns pointer/gesture behavior; `board-renderer.js` renders cards and link pins; neighboring modules handle lasso, text notes, visibility, indexing, and per-case undo/redo history. |
+| Reusable client helpers | [`client/shared/`](../client/shared/) | Geometry/model rules, native bridges, gesture helpers, layout controls, and diagnostics. |
+| Styling | [`client/style.css`](../client/style.css) | Web and iOS WebView presentation. |
+| Server HTTP setup | [`server/server.js`](../server/server.js) and [`server/app.js`](../server/app.js) | Startup/migration/listening lifecycle, then Express middleware and route wiring. |
+| Server configuration/database connection | [`server/config/env.js`](../server/config/env.js) and [`server/config/database.js`](../server/config/database.js) | Reads environment settings; `createPool()` builds the PostgreSQL connection pool. SQL schema is in `server/migrations/`, while feature models issue the queries. |
+| Server feature behavior | [`server/routes/`](../server/routes/), [`server/controllers/`](../server/controllers/), [`server/models/`](../server/models/), [`server/views/`](../server/views/) | Routes map endpoints, controllers validate/coordinate requests, models access PostgreSQL/files, and views shape JSON responses. These “views” are not HTML pages. |
+| Regression tests | [`tests/`](../tests/) | `*.test.js` files run with `npm test`; `browser/*.spec.mjs` files are Playwright browser tests. |
+| Build and packaging | [`tools/scripts/`](../tools/scripts/) and [`package.json`](../package.json) | Bundles converters, builds/stages the client, checks imports, and verifies iOS assets. |
+| Native iOS shell | [`ios/`](../ios/) and [`capacitor.config.json`](../capacitor.config.json) | Xcode project, Capacitor configuration, app lifecycle, and native plugin wiring. Most web UI changes do not belong here. |
+
+### How the application runs today
+
+For browser development, `npm run dev` starts Vite with `client/` as its root.
+The browser loads `client/index.html`, which provides the shared workspace
+markup and imports `client/app.js`. The app opens the `margin-workspace`
+IndexedDB database, hydrates cases and PDF Blobs, installs the Home screen,
+and then saves case changes back to local IndexedDB. Opening a case lets the
+PDF reader and board features render from that locally stored state.
+
+The iOS app uses the same built web client: `npm run build` produces `www/`,
+and `npm run ios:sync` copies the result into the Capacitor Xcode project.
+Edit `client/` or the converter source under `packages/converters/src/`, not
+the generated `www/` or `ios/App/App/public/` copies.
+
+The server runs separately. `server/server.js` validates configuration, uses
+`server/config/database.js` to create a `pg.Pool`, executes the initial SQL
+file, then starts the Express app. A request passes through a feature route,
+controller, model, and JSON view. **The current client does not call this API**:
+it has no login screen or sync queue, and its cases remain local. Starting the
+server therefore does not upload or migrate the app's local data.
+
+### Useful development commands
+
+```text
+npm run dev            Run the browser client at http://localhost:5173
+npm test               Run Node regression tests
+npm run check:imports  Check relative client imports
+npm run build          Bundle converters, build client, and stage iOS web assets
+npm run ios:sync       Build and synchronize the Capacitor iOS project
+npm run ios:verify     Check required staged iOS assets
+npm run test:browser   Build and run Playwright browser tests
+```
+
+Server development additionally requires PostgreSQL and a root `.env` based on
+`server/.env.example`; see [Server foundation](#server-foundation) below.
 
 ## 2. Directory map
 
@@ -154,8 +214,8 @@ unimplemented.
 
 ## 3. Startup and application lifecycle
 
-The browser loads `client/index.html`, which imports
-`client/app.js?v=dual-pdf-30`. The HTML establishes the shared DOM for
+The browser loads `client/index.html`, which imports `client/app.js`. The HTML
+establishes the shared DOM for
 the header, case sidebar, PDF panes, board, dialogs, toasts, and search UI.
 
 The startup path is:
@@ -189,10 +249,10 @@ The central state variables in `app.js` include:
 - `pdfAnnotations` — primary PDF annotation controller
 - `boardStroke` — ownership for the active Pencil/mouse handwriting stroke
 - `lasso` — lasso selection controller
-- `history` and `future` — undo/redo stacks for the active case
+- `workspaceHistory` — owns undo/redo stacks and per-case history snapshots
 
-Cases keep independent undo histories through `caseHistories`. Switching cases
-saves the current history in this map and restores it when returning.
+The workspace history controller keeps independent undo histories per case.
+Switching cases stores the current history and restores it when returning.
 
 ## 4. Case and workspace model
 
